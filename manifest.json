@@ -1,7 +1,7 @@
 {
   "id": "strata-mind",
   "name": "Strata Mind",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.7.2",
   "description": "Turn any note into an editable mind map with a local AI model through Ollama. Private and offline, kept in sync with your note, and aware of Strata Links people, projects and accounts.",
   "author": "Martin Burkel",

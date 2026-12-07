@@ -1,0 +1,11 @@
+Strata Mind
+Copyright (c) 2026 Martin Burkel. Licensed under the MIT License (see LICENSE).
+
+Third-party components:
+
+- src/integrations/avatar.ts and tests/fixtures/sl-avatar-reference.js are adapted
+  from Strata Links' avatar generator, licensed under the Apache License 2.0,
+  (c) Sene-Kela. https://www.apache.org/licenses/LICENSE-2.0
+
+- React Flow (@xyflow/react), MIT License, (c) webkid GmbH. Its base stylesheet
+  is included in the built styles.css.

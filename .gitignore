@@ -1,0 +1,8 @@
+# Build output (attached to GitHub releases, not committed)
+/main.js
+/styles.css
+
+node_modules/
+cache.json
+*.log
+.DS_Store

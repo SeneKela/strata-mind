@@ -14,12 +14,12 @@ Strata Mind reads a note with a local model through [Ollama](https://ollama.com)
 - **Edit like a canvas.** Rename inline, add children and siblings, drag whole branches, collapse, pin, recolor, and add or remove connections.
 - **Click-to-source.** From a node's panel, jump to the exact line of the note it comes from.
 - **AI summaries per node.** Write or rewrite a node's summary with the local model.
-- **Version history.** A version is saved before every regeneration; you can preview any version and restore it.
+- **Version history.** A version is saved before every regeneration; preview any version and restore it.
 - **Map preview in the note.** A small live thumbnail at the end of the note opens the map (optional).
 - **Export.** To an Obsidian `.canvas`, or as a Markdown outline.
 - **Works with [Strata Links](#strata-links).** People, projects and accounts become linked nodes with their avatars and colors.
 
-![Editing a map: inspector, AI summary and version history](docs/editing.png)
+![Editing a map: node panel, AI summary and version history](docs/editing.png)
 
 ## Requirements
 
@@ -66,37 +66,39 @@ If the **Strata Links** plugin is installed, Strata Mind uses its tables (people
 
 Strata Mind only reads Strata Links' data and never changes it. You can turn the integration off in settings.
 
-## Privacy and network use
+## Privacy, network and permissions
 
 - **Your notes stay on your device.** Strata Mind sends note text only to the Ollama server address set in *Settings → Connection*, which is `http://localhost:11434` (your own computer) by default. It uses no other server and no cloud AI service.
 - **No telemetry, no account, no ads.**
-- **Links that open your browser:** the setup window's *Download Ollama* button opens ollama.com.
+- **Browser links:** the setup window's *Download Ollama* button opens ollama.com.
 - **Model downloads:** when you download a model from the setup window, Ollama itself fetches it from its registry.
+- **Clipboard:** Strata Mind **writes** to the clipboard only when you run the command *Copy mind map as Markdown outline*. It never reads the clipboard.
 
-### Files Strata Mind writes
+### Files Strata Mind writes (through Obsidian's vault API)
 
 - `*.mindmap` files: one per mapped note, next to the note or in the folder you choose.
 - In mapped notes: a `mindmap` property, and (optional, can be turned off) a small preview block at the end, wrapped in `%% strata-mind %%` comments. Unlinking a map removes both.
 - `.obsidian/plugins/strata-mind/cache.json`: saved model results, so unchanged notes don't call the model again. It can be turned off or cleared in settings.
 - `*(mind map).canvas`: only when you export.
 
-### Files Strata Mind reads besides your notes
+### Files Strata Mind reads
 
+- The notes you map, and their `.mindmap` files.
 - `.obsidian/plugins/strata-links/data.json`, only when Strata Links is installed but disabled. When it's enabled, Strata Mind reads its tables from the running plugin.
 
 ## Settings
 
 | Section | Settings |
 |---|---|
-| Model | Model, setup, language of labels and summaries |
+| *(General)* | Model, setup, language of labels and summaries |
 | Maps | Layout for new maps, where maps open, auto-sync for new maps, map preview in notes |
 | Strata Links | Use Strata Links items, always show the note's people/projects/accounts |
-| Generation | Maximum nodes, maximum depth, custom instructions |
-| Sync & files | Auto-sync delay, ideas removed from the note, map folder, where the header icon shows |
-| Appearance | Figma or native style, minimap, dot grid |
-| Cache & history | Keep results between sessions, cache size, versions kept per map |
-| Connection | Ollama address, how long the model stays loaded, timeout |
-| Troubleshooting | Clear cache, debug logging |
+| Advanced → Generation | Maximum nodes, maximum depth, custom instructions |
+| Advanced → Sync & files | Auto-sync delay, ideas removed from the note, map folder, where the header icon shows |
+| Advanced → Appearance | Figma or native style, minimap, dot grid |
+| Advanced → Cache & history | Keep results between sessions, cache size, versions kept per map |
+| Advanced → Connection | Ollama address, how long the model stays loaded, timeout |
+| Advanced → Troubleshooting | Clear cache, debug logging |
 
 ## Troubleshooting
 
@@ -107,13 +109,21 @@ Strata Mind only reads Strata Links' data and never changes it. You can turn the
 
 ## Commands
 
-Generate / regenerate mind map · Open linked mind map · Toggle auto-sync for this note · Add mind map preview to note · Copy mind map as Markdown outline · Export as .canvas · Unlink map · Stop generation · Reload Strata Links items · Clear result cache · Set up Ollama.
+Generate or regenerate mind map · Open linked mind map · Toggle auto-sync for this note · Add mind map preview to note · Copy mind map as Markdown outline · Export as .canvas · Unlink map · Stop generation · Reload Strata Links items · Clear result cache · Set up Ollama.
 
-No default hotkeys are assigned; you can add your own in *Settings → Hotkeys*.
+No default hotkeys are assigned; add your own in *Settings → Hotkeys*.
 
 ## Install manually
 
 Download `main.js`, `manifest.json` and `styles.css` from the [latest release](../../releases/latest) into `<vault>/.obsidian/plugins/strata-mind/`, then enable the plugin.
+
+### Verify a release
+
+Every release is built from this repository by GitHub Actions and comes with an artifact attestation. With the [GitHub CLI](https://cli.github.com):
+
+```bash
+gh attestation verify main.js --repo <your-account>/strata-mind
+```
 
 ## Development
 
@@ -125,12 +135,11 @@ npm run lint
 npm test         # Vitest, fully offline (mock Ollama)
 ```
 
-Built with TypeScript, React and [React Flow](https://reactflow.dev).
+Source code is in [`src/`](src), tests in [`tests/`](tests). Built with TypeScript, React and [React Flow](https://reactflow.dev).
 
 ## Credits
 
-- Avatar generator adapted from Strata Links (Apache-2.0, © Sene-Kela).
-- [React Flow](https://github.com/xyflow/xyflow) (MIT).
+See [NOTICE](NOTICE): avatar generator adapted from Strata Links (Apache-2.0, © Sene-Kela); [React Flow](https://github.com/xyflow/xyflow) (MIT).
 
 ## License
 
