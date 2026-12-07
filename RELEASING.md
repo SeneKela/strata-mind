@@ -15,8 +15,8 @@ This file is for maintainers. It explains how each scan result is addressed.
 
 1. **Replace the repository contents** with this folder (keep the `.git` folder of your repo).
    Check that GitHub now shows `src/`, `tests/`, `package.json` and `LICENSE` at the root, and that the repo's *About* box says **MIT license**.
-2. In `esbuild.config.mjs`, replace `<your-account>` in the banner URL; same in the README's *Verify a release* section.
-3. Add the two screenshots referenced by the README: `docs/hero.png` and `docs/editing.png` (or remove those two image lines).
+2. **Done:** the banner URL in `esbuild.config.mjs` and the *Verify a release* command in the README both use `SeneKela`.
+3. **Done:** the README's two screenshots (`docs/hero.png`, `docs/editing.png`) are not available yet, so the two `![…](docs/…)` lines were removed to keep the README free of broken references. Re-add the screenshots and those two image lines once the artwork exists.
 4. **Repository settings:** *Settings → Actions → General → Workflow permissions* → **Read and write permissions**. Attestations need a **public** repository (or GitHub Enterprise Cloud for private ones).
 5. Delete the old `1.0.0` release if it only contained hand-uploaded files (optional, but keeps history clean).
 6. Release 1.0.1:

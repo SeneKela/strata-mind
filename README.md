@@ -4,8 +4,6 @@
 
 Strata Mind reads a note with a local model through [Ollama](https://ollama.com) and turns it into a clean, Figma-style mind map. The map is saved next to the note as a `.mindmap` file and stays in sync as the note changes. Your own edits (positions, labels, colors, connections) are always kept.
 
-![A note and its mind map side by side](docs/hero.png)
-
 ## Features
 
 - **One click from any note.** A mind map icon in the note header generates the map, opens it, or stops a run in progress.
@@ -18,8 +16,6 @@ Strata Mind reads a note with a local model through [Ollama](https://ollama.com)
 - **Map preview in the note.** A small live thumbnail at the end of the note opens the map (optional).
 - **Export.** To an Obsidian `.canvas`, or as a Markdown outline.
 - **Works with [Strata Links](#strata-links).** People, projects and accounts become linked nodes with their avatars and colors.
-
-![Editing a map: node panel, AI summary and version history](docs/editing.png)
 
 ## Requirements
 
@@ -122,7 +118,7 @@ Download `main.js`, `manifest.json` and `styles.css` from the [latest release](.
 Every release is built from this repository by GitHub Actions and comes with an artifact attestation. With the [GitHub CLI](https://cli.github.com):
 
 ```bash
-gh attestation verify main.js --repo <your-account>/strata-mind
+gh attestation verify main.js --repo SeneKela/strata-mind
 ```
 
 ## Development

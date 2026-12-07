@@ -13,7 +13,7 @@ function buildCss() {
 }
 
 const ctx = await esbuild.context({
-	banner: { js: "/* Strata Mind — bundled with esbuild. Source: https://github.com/<your-account>/strata-mind/tree/main/src */" },
+	banner: { js: "/* Strata Mind — bundled with esbuild. Source: https://github.com/SeneKela/strata-mind/tree/main/src */" },
 	entryPoints: ["src/main.ts"],
 	bundle: true,
 	external: ["obsidian", "electron", "@codemirror/*", "@lezer/*", ...builtins],
