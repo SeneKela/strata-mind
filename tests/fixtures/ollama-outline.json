@@ -1,0 +1,12 @@
+{
+  "title": "Projet Atlas",
+  "outline": [
+    { "depth": 0, "label": "Projet Atlas", "type": "root" },
+    { "depth": 1, "label": "Objectifs", "type": "topic", "summary": "Réduire le délai de traitement de 30 %." },
+    { "depth": 2, "label": "Délai de traitement", "type": "subtopic" },
+    { "depth": 1, "label": "Équipe", "type": "topic" },
+    { "depth": 2, "label": "Recruter un data engineer", "type": "action" },
+    { "depth": 1, "label": "Budget validé ?", "type": "question" }
+  ],
+  "links": [ { "from": "Recruter un data engineer", "to": "Délai de traitement", "label": "accélère" } ]
+}

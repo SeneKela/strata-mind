@@ -1,0 +1,22 @@
+{
+  "settings": { "setupDone": true },
+  "types": [
+    { "id": "person", "name": "People", "singular": "Person", "display": "badge", "property": "people", "color": "#9747ff", "firstNames": true, "builtin": true,
+      "fields": [ { "id": "role", "label": "Role", "type": "text" }, { "id": "account", "label": "Accounts", "type": "ref", "ref": "account", "multi": true }, { "id": "email", "label": "Email", "type": "text" } ] },
+    { "id": "project", "name": "Projects", "singular": "Project", "display": "tag", "property": "projects", "color": "#0d99ff", "builtin": true,
+      "fields": [ { "id": "status", "label": "Status", "type": "select" }, { "id": "account", "label": "Account", "type": "ref", "ref": "account" } ] },
+    { "id": "account", "name": "Accounts", "singular": "Account", "display": "monogram", "property": "accounts", "color": "#f24822", "builtin": true, "fields": [ { "id": "sector", "label": "Sector", "type": "text" } ] },
+    { "id": "partner", "name": "Partners", "singular": "Partner", "display": "tag", "property": "partners", "color": "#ffa629", "fields": [] }
+  ],
+  "items": [
+    { "id": "i-nadia", "type": "person", "name": "Nadia Kaci", "aliases": ["NK"], "color": "", "seed": "Nadia Kaci#a1b2c3", "short": "", "values": { "role": "Product manager", "account": ["i-orano"] } },
+    { "id": "i-tom", "type": "person", "name": "Tom Nicolaud", "aliases": [], "color": "", "seed": "Tom Nicolaud", "short": "", "values": { "role": "Data engineer" } },
+    { "id": "i-tom2", "type": "person", "name": "Tom Martin", "aliases": [], "color": "", "seed": "Tom Martin", "short": "", "values": {} },
+    { "id": "i-claire", "type": "person", "name": "Claire Dubois (Orano)", "aliases": [], "color": "", "seed": "Claire", "short": "", "values": { "role": "Sponsor" } },
+    { "id": "i-atlas", "type": "project", "name": "Atlas — Data platform", "aliases": [], "color": "#f24822", "seed": "Atlas", "short": "", "values": { "status": "Active", "account": "i-orano" } },
+    { "id": "i-orano", "type": "account", "name": "Orano", "aliases": [], "color": "", "seed": "Orano", "short": "OR", "values": { "sector": "Energy" } },
+    { "id": "i-bnp", "type": "account", "name": "BNP Paribas (Banque)", "aliases": ["BNP"], "color": "#00915a", "seed": "BNP", "short": "", "values": {} },
+    { "id": "i-acme", "type": "partner", "name": "Acme Data", "aliases": [], "color": "", "seed": "Acme", "short": "", "values": {} },
+    { "id": "i-orphan", "type": "deleted-type", "name": "Ghost", "aliases": [], "values": {} }
+  ]
+}

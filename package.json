@@ -1,0 +1,33 @@
+{
+  "name": "strata-mind",
+  "version": "1.0.2",
+  "private": true,
+  "description": "Turn any note into an editable mind map with a local AI model through Ollama.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit --skipLibCheck && node esbuild.config.mjs production",
+    "lint": "eslint src tests --ext .ts,.tsx && node scripts/check-deprecated.mjs",
+    "test": "vitest run"
+  },
+  "author": "Martin Burkel",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "esbuild": "^0.23.0",
+    "eslint": "^8.57.0",
+    "obsidian": "^1.14.4",
+    "tslib": "^2.6.3",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

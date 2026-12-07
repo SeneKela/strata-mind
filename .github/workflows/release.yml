@@ -1,0 +1,62 @@
+# Release Strata Mind.
+#   1. Bump "version" in manifest.json + package.json, add it to versions.json, add a CHANGELOG entry.
+#   2. git tag 1.0.2 && git push origin 1.0.2     (no "v" prefix: the tag must equal manifest.json's version)
+# This workflow lints (type-aware + deprecated APIs), tests and builds from source, attests the build
+# provenance of the release assets, then publishes the GitHub release with main.js, manifest.json, styles.css.
+name: Release
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write      # create the release
+  id-token: write      # sign the attestations (Sigstore)
+  attestations: write  # store the attestations
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint, test, build
+        run: |
+          npm run lint
+          npm test
+          npm run build
+
+      - name: Check that the tag matches manifest.json and versions.json
+        run: |
+          v=$(node -p "require('./manifest.json').version")
+          if [ "$v" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match manifest.json version $v"; exit 1
+          fi
+          node -e "const v=require('./versions.json'); if(!v['$v']) { console.error('versions.json has no entry for $v'); process.exit(1) }"
+
+      - name: Attest build provenance of the release assets
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            main.js
+            styles.css
+            manifest.json
+
+      - name: Publish release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          notes=$(awk -v v="## ${GITHUB_REF_NAME}" 'index($0,v)==1{f=1;next} /^## /{f=0} f' CHANGELOG.md)
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME}" \
+            --notes "${notes:-Release ${GITHUB_REF_NAME}}" \
+            main.js manifest.json styles.css
