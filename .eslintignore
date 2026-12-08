@@ -4,3 +4,6 @@ tests/fixtures/*.js
 scripts
 *.mjs
 vitest.config.ts
+dist
+build
+coverage

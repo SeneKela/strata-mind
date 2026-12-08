@@ -12,6 +12,8 @@ import { actionable, OllamaError } from "./ollama/errors";
 type Key = Extract<keyof StrataMindSettings, string>;
 type Item = SettingDefinitionItem<Key>;
 type StatusState = "checking" | "ok" | "missing" | "offline" | "off";
+/** Declarative settings methods that only exist on newer Obsidian versions (1.13+); probed at runtime. */
+type OptionalDeclarativeApi = { refreshDomState?: () => void; update?: () => void };
 
 const kb = (bytes: number): string => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
 const LANGUAGES: Record<string, string> = { auto: "Same as the note", English: "English", Français: "Français", Deutsch: "Deutsch", Español: "Español", Italiano: "Italiano", Português: "Português", Nederlands: "Nederlands", 日本語: "日本語", 中文: "中文" };
@@ -254,12 +256,14 @@ export class StrataMindSettingTab extends PluginSettingTab {
 
 	/** Re-evaluate `visible` predicates: in place on 1.13+, by re-rendering on older versions. */
 	private refreshVisibility(): void {
-		if (typeof (this as Partial<Pick<PluginSettingTab, "refreshDomState">>).refreshDomState === "function") this.refreshDomState();
+		const tab = this as unknown as OptionalDeclarativeApi;
+		if (typeof tab.refreshDomState === "function") tab.refreshDomState();
 		else if (this.containerEl.hasClass("sm-legacy")) this.renderLegacy();
 	}
 
 	private rerender(): void {
-		if (typeof (this as Partial<Pick<PluginSettingTab, "update">>).update === "function" && !this.containerEl.hasClass("sm-legacy")) this.update();
+		const tab = this as unknown as OptionalDeclarativeApi;
+		if (typeof tab.update === "function" && !this.containerEl.hasClass("sm-legacy")) tab.update();
 		else this.renderLegacy();
 	}
 

@@ -1,6 +1,6 @@
 # Release Strata Mind.
 #   1. Bump "version" in manifest.json + package.json, add it to versions.json, add a CHANGELOG entry.
-#   2. git tag 1.0.2 && git push origin 1.0.2     (no "v" prefix: the tag must equal manifest.json's version)
+#   2. git tag 1.0.3 && git push origin 1.0.3     (no "v" prefix: the tag must equal manifest.json's version)
 # This workflow lints (type-aware + deprecated APIs), tests and builds from source, attests the build
 # provenance of the release assets, then publishes the GitHub release with main.js, manifest.json, styles.css.
 name: Release

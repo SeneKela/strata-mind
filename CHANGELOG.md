@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3
+
+Maintenance release. No change to how maps are generated or edited.
+
+- **Type safety:** removed an unnecessary frontmatter type assertion in the controller; the optional 1.13+ settings methods are probed through a typed helper instead of `Partial<Pick<…>>` casts.
+- **Repository:** broader `.gitignore` and `.eslintignore` (build output, caches, coverage, local vaults, environment files).
+
 ## 1.0.2
 
 Fixes from the Obsidian community-directory review. No change to how maps are generated or edited.

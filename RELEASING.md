@@ -1,4 +1,4 @@
-# Releasing 1.0.2 — review fixes
+# Releasing 1.0.3 (includes the 1.0.2 review fixes)
 
 | Review item | Fix |
 |---|---|
@@ -19,7 +19,7 @@
 
 1. Replace the repository contents with this folder (keep your `.git` folder). Commit `package-lock.json` as is (it points to registry.npmjs.org): the reproducible-build check depends on it.
 2. Commit and push to `main`, wait for **CI** to pass.
-3. Tag and push: `git tag 1.0.2 && git push origin 1.0.2`.
+3. Tag and push: `git tag 1.0.3 && git push origin 1.0.3`.
 4. The **Release** workflow publishes `main.js`, `manifest.json`, `styles.css` with attestations.
 5. Re-run the scan in the community directory.
 

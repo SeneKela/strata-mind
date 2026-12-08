@@ -35,7 +35,7 @@ export class Controller {
 	noteItems(note: TFile, text: string): SLItem[] {
 		const catalog = this.plugin.links.catalog;
 		if (!catalog || !catalog.size) return [];
-		const fm = (this.app.metadataCache.getFileCache(note)?.frontmatter as Record<string, unknown> | undefined) ?? null;
+		const fm = this.app.metadataCache.getFileCache(note)?.frontmatter ?? null;
 		return catalog.mentioned(stripFrontmatter(text), fm);
 	}
 

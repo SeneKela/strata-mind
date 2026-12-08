@@ -1,8 +1,56 @@
-# Build output (attached to GitHub releases, not committed)
+# Build and release artifacts (attached to GitHub releases, not committed)
 /main.js
 /styles.css
+*.map
+dist/
+build/
+out/
+*.zip
+*.tar.gz
 
+# Dependencies
 node_modules/
-cache.json
+
+# Logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Caches and temporary files
+.cache/
+cache.json
+.temp/
+tmp/
+.eslintcache
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# Testing and coverage
+coverage/
+.nyc_output/
+*.lcov
+.vitest/
+
+# Local Obsidian test vaults and directories
+.obsidian/
+test-vault/
+vault/
+.trash/
+
+# Environment and secrets
+.env
+.env.*
+*.local
+
+# OS and IDE files
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
